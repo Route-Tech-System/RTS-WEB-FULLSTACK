@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTS - Route Tech System</title>
+    <link rel="stylesheet" href="painel.css">
+</head>
+
+<body data-acesso="motorista">
+
+    <header>
+        <h1>RTS - Route Tech System</h1>
+
+        <nav aria-label="Navegação da conta">
+            <span id="usuario-logado" class="usuario-logado"></span>
+            <a href="index.html" data-sair>Sair</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <nav class="menu" aria-label="Navegação principal">
+            <ul>
+                <li><a href="painelMotorista.html">Dashboard</a></li>
+                <li><a href="perfilMotorista.html">Perfil</a></li>
+                <li class="atual">
+                    <a href="agendamentoMotorista.html" aria-current="page">Agendamento</a>
+                </li>
+                <li><a href="frotasMotorista.html">Frotas</a></li>
+                <li><a href="checklistMotorista.html">Check-List</a></li>
+                <li><a href="notificacoesMotorista.html">Notificações</a></li>
+            </ul>
+        </nav>
+
+        <main class="conteudo">
+            <section aria-labelledby="nova-solicitacao">
+                <h2 id="nova-solicitacao">Nova solicitação</h2>
+
+                <!-- novalidate: quem valida é o Zod no back-end -->
+                <form id="formulario-agendamento" novalidate>
+
+                    <label for="veiculo">Veículo:</label>
+                    <select id="veiculo" name="veiculo">
+                        <option value="">Carregando veículos...</option>
+                    </select>
+
+                    <label for="saida">Saída:</label>
+                    <input type="datetime-local" id="saida" name="saida">
+
+                    <label for="retorno">Retorno:</label>
+                    <input type="datetime-local" id="retorno" name="retorno">
+
+                    <label for="finalidade">Finalidade:</label>
+                    <input type="text" id="finalidade" name="finalidade" placeholder="Ex: Reunião" maxlength="200">
+
+                    <label for="destino">Destino:</label>
+                    <input type="text" id="destino" name="destino" placeholder="Ex: Lauro de Freitas" maxlength="200">
+
+                    <label for="prioridade">Prioridade:</label>
+                    <select id="prioridade" name="prioridade">
+                        <option value="Normal">Normal</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Urgente">Urgente</option>
+                    </select>
+
+                    <div id="mensagem-agendamento" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+                    <button type="submit" id="botao-enviar">Enviar solicitação</button>
+                </form>
+            </section>
+
+            <section>
+                <h2>Minhas reservas</h2>
+
+                <div id="mensagem-minhas" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+                <table id="tabela-minhas-reservas">
+                    <thead>
+                        <tr>
+                            <th scope="col">Veículo</th>
+                            <th scope="col">Período</th>
+                            <th scope="col">Destino</th>
+                            <th scope="col">Finalidade</th>
+                            <th scope="col">Prioridade</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Linhas criadas pelo agendamento.js -->
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="agendamento.js"></script>
+</body>
+</html>

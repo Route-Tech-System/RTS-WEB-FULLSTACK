@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas - RTS</title>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body data-acesso="gestor">
+
+  <header>
+    <h1>RTS - Route Tech System</h1>
+    <nav aria-label="Navegação da conta">
+      <span id="usuario-logado" class="usuario-logado"></span>
+      <a href="index.html" data-sair>Sair</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <nav class="menu" aria-label="Menu do gestor">
+      <ul>
+        <li><a href="painel.html">Dashboard</a></li>
+        <li class="atual"><a href="reservas.html" aria-current="page">Reservas</a></li>
+        <li><a href="veiculos.html">Veículos</a></li>
+        <li><a href="motoristas.html">Motoristas</a></li>
+        <li><a href="manutencoes.html">Manutenções</a></li>
+        <li><a href="relatorios.html">Relatórios</a></li>
+        <li><a href="notificacoes.html">Notificações</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h2>Reservas</h2>
+      <h4>Solicitações de uso dos veículos</h4>
+
+      <div class="filtros" id="filtros-reservas">
+        <button type="button" data-status="" class="ativo">Todas</button>
+        <button type="button" data-status="pendente">Pendentes</button>
+        <button type="button" data-status="aprovado">Aprovadas</button>
+        <button type="button" data-status="recusado">Recusadas</button>
+      </div>
+
+      <div id="mensagem-reservas" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+      <table id="tabela-reservas">
+        <thead>
+          <tr>
+            <th scope="col">Solicitante</th>
+            <th scope="col">Veículo</th>
+            <th scope="col">Período</th>
+            <th scope="col">Destino</th>
+            <th scope="col">Finalidade</th>
+            <th scope="col">Prioridade</th>
+            <th scope="col">Status</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+
+        <!-- Linhas criadas pelo reservas.js com os dados do banco -->
+        <tbody></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="reservas.js"></script>
+</body>
+</html>

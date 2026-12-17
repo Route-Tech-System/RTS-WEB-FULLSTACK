@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motoristas - RTS</title>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body data-acesso="gestor">
+
+  <header>
+    <h1>RTS - Route Tech System</h1>
+    <nav aria-label="Navegação da conta">
+      <span id="usuario-logado" class="usuario-logado"></span>
+      <a href="index.html" data-sair>Sair</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <nav class="menu" aria-label="Menu do gestor">
+      <ul>
+        <li><a href="painel.html">Dashboard</a></li>
+        <li><a href="reservas.html">Reservas</a></li>
+        <li><a href="veiculos.html">Veículos</a></li>
+        <li class="atual"><a href="motoristas.html" aria-current="page">Motoristas</a></li>
+        <li><a href="manutencoes.html">Manutenções</a></li>
+        <li><a href="relatorios.html">Relatórios</a></li>
+        <li><a href="notificacoes.html">Notificações</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h2>Motoristas</h2>
+
+      <!-- ============ CADASTRO (POST) ============ -->
+      <details class="painel-cadastro" id="painel-cadastro">
+        <summary>+ Cadastrar motorista</summary>
+
+        <!-- novalidate: quem valida é o Zod no back-end -->
+        <form id="formulario-motorista" class="formulario-crud" novalidate>
+          <label for="motorista-nome">
+            Nome completo *
+            <input type="text" id="motorista-nome" name="nome">
+          </label>
+
+          <label for="motorista-matricula">
+            Matrícula
+            <input type="text" id="motorista-matricula" name="matricula">
+          </label>
+
+          <label for="motorista-email">
+            E-mail *
+            <input type="email" id="motorista-email" name="email">
+          </label>
+
+          <label for="motorista-telefone">
+            Telefone
+            <input type="tel" id="motorista-telefone" name="telefone" placeholder="(71) 99999-9999">
+          </label>
+
+          <label for="motorista-cnh">
+            Número da CNH * (11 dígitos)
+            <input type="text" id="motorista-cnh" name="cnh" inputmode="numeric" maxlength="11">
+          </label>
+
+          <label for="motorista-categoria">
+            Categoria da CNH *
+            <select id="motorista-categoria" name="categoriaCnh">
+              <option value="B">B</option>
+              <option value="AB">AB</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+            </select>
+          </label>
+
+          <label for="motorista-validade">
+            Validade da CNH *
+            <input type="date" id="motorista-validade" name="validadeCnh">
+          </label>
+
+          <label for="motorista-senha">
+            Senha de acesso * (mín. 8)
+            <input type="password" id="motorista-senha" name="senha" autocomplete="new-password">
+          </label>
+
+          <div id="mensagem-formulario" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+          <div class="acoes-form">
+            <button type="submit" id="botao-cadastrar">Cadastrar motorista</button>
+          </div>
+        </form>
+      </details>
+
+      <!-- ============ LISTAGEM (GET) ============ -->
+      <h3>Lista de Motoristas</h3>
+
+      <div class="filtros" id="filtros-motoristas">
+        <button type="button" data-filtro="todos" class="ativo">Todos</button>
+        <button type="button" data-filtro="ativo">Ativos</button>
+        <button type="button" data-filtro="inativo">Inativos</button>
+      </div>
+
+      <div class="busca">
+        <input
+          type="text"
+          id="buscar-motorista"
+          placeholder="Buscar por nome ou matrícula...">
+      </div>
+
+      <div id="mensagem-lista" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+      <table id="tabela-motoristas">
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">Matrícula</th>
+            <th scope="col">E-mail</th>
+            <th scope="col">Telefone</th>
+            <th scope="col">Categoria CNH</th>
+            <th scope="col">Validade CNH</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+
+        <!-- Linhas criadas pelo motoristas.js com os dados do banco -->
+        <tbody></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="motoristas.js"></script>
+</body>
+</html>

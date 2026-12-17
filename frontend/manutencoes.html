@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manutenções - RTS</title>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body data-acesso="gestor">
+
+  <header>
+    <h1>RTS - Route Tech System</h1>
+    <nav aria-label="Navegação da conta">
+      <span id="usuario-logado" class="usuario-logado"></span>
+      <a href="index.html" data-sair>Sair</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <nav class="menu" aria-label="Menu do gestor">
+      <ul>
+        <li><a href="painel.html">Dashboard</a></li>
+        <li><a href="reservas.html">Reservas</a></li>
+        <li><a href="veiculos.html">Veículos</a></li>
+        <li><a href="motoristas.html">Motoristas</a></li>
+        <li class="atual"><a href="manutencoes.html" aria-current="page">Manutenções</a></li>
+        <li><a href="relatorios.html">Relatórios</a></li>
+        <li><a href="notificacoes.html">Notificações</a></li>
+      </ul>
+    </nav>
+
+    <main class="conteudo">
+      <h2 id="titulo-manutencao">Manutenções</h2>
+
+      <div id="mensagem-manutencoes" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+      <section class="indicadores">
+        <article class="card">
+          <h3>Próximas Manutenções</h3>
+          <span id="total-proximas">--</span>
+        </article>
+
+        <article class="card">
+          <h3>Em Manutenção</h3>
+          <span id="manu">--</span>
+        </article>
+
+        <article class="card">
+          <h3>Manutenções Vencidas</h3>
+          <span id="manu_vencida">--</span>
+        </article>
+
+        <article class="card">
+          <h3>Realizadas</h3>
+          <span id="manu_realizada">--</span>
+        </article>
+      </section>
+
+      <section class="alertas">
+        <div class="cabecalho-acoes">
+          <h2>Alertas de manutenção</h2>
+          <a class="botao-link" href="registrar-manutencao.html">+ Registrar manutenção</a>
+        </div>
+
+        <!-- Alertas calculados pela API (GET /notificacoes) -->
+        <div id="lista-alertas" class="lista-alertas"></div>
+      </section>
+
+      <section class="veiculos-manutencao">
+        <h2>Veículos em manutenção</h2>
+
+        <!-- Veículos com status "em_manutencao" (GET /veiculos?status=em_manutencao) -->
+        <div id="lista-em-manutencao" class="lista-veiculos"></div>
+      </section>
+
+      <section class="historico">
+        <h2>Manutenções registradas</h2>
+
+        <div class="busca-manutencoes">
+          <input
+            type="text"
+            id="buscar-manutencao"
+            placeholder="Buscar por veículo, placa ou tipo...">
+        </div>
+
+        <!-- Cards criados pelo manutencoes.js (GET /manutencoes) -->
+        <div id="lista-manutencoes" class="lista-veiculos"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="manutencoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificações - RTS</title>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body data-acesso="gestor">
+
+  <header>
+    <h1>RTS - Route Tech System</h1>
+    <nav aria-label="Navegação da conta">
+      <span id="usuario-logado" class="usuario-logado"></span>
+      <a href="index.html" data-sair>Sair</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <nav class="menu" aria-label="Menu do gestor">
+      <ul>
+        <li><a href="painel.html">Dashboard</a></li>
+        <li><a href="reservas.html">Reservas</a></li>
+        <li><a href="veiculos.html">Veículos</a></li>
+        <li><a href="motoristas.html">Motoristas</a></li>
+        <li><a href="manutencoes.html">Manutenções</a></li>
+        <li><a href="relatorios.html">Relatórios</a></li>
+        <li class="atual"><a href="notificacoes.html" aria-current="page">Notificações</a></li>
+      </ul>
+    </nav>
+
+    <main class="conteudo">
+      <h2>Notificações</h2>
+      <h4>Avisos gerados pelo sistema a partir dos dados do banco</h4>
+
+      <div id="mensagem-notificacoes" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+      <section class="historico">
+        <h2>Resumo</h2>
+
+        <div class="indicadores">
+          <div class="card">
+            <h3>Novas solicitações</h3>
+            <span id="total-solicitacoes">--</span>
+          </div>
+
+          <div class="card">
+            <h3>Alertas urgentes</h3>
+            <span id="total-alertas" class="status-erro">--</span>
+          </div>
+
+          <div class="card">
+            <h3>Pontos de atenção</h3>
+            <span id="total-atencao" class="status-alerta">--</span>
+          </div>
+
+          <div class="card">
+            <h3>Total de avisos</h3>
+            <span id="total-avisos">--</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="historico">
+        <h2>Avisos recentes</h2>
+
+        <div class="filtros" id="filtros-notificacoes">
+          <button type="button" class="ativo" data-filtro="todos">Todos</button>
+          <button type="button" data-filtro="solicitacao">Solicitações</button>
+          <button type="button" data-filtro="manutencao">Manutenção</button>
+          <button type="button" data-filtro="cnh">CNH</button>
+        </div>
+
+        <!-- Avisos criados pelo notificacoes.js -->
+        <div id="lista-notificacoes" class="lista-alertas lista-notificacoes"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="notificacoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - RTS</title>
+  <link rel="stylesheet" href="painel.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body data-acesso="gestor">
+
+  <header>
+    <h1>RTS - Route Tech System</h1>
+    <nav aria-label="Navegação da conta">
+      <span id="usuario-logado" class="usuario-logado"></span>
+      <a href="index.html" data-sair>Sair</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <nav class="menu" aria-label="Menu do gestor">
+      <ul>
+        <li class="atual"><a href="painel.html" aria-current="page">Dashboard</a></li>
+        <li><a href="reservas.html">Reservas</a></li>
+        <li><a href="veiculos.html">Veículos</a></li>
+        <li><a href="motoristas.html">Motoristas</a></li>
+        <li><a href="manutencoes.html">Manutenções</a></li>
+        <li><a href="relatorios.html">Relatórios</a></li>
+        <li><a href="notificacoes.html">Notificações</a></li>
+      </ul>
+    </nav>
+
+    <main class="conteudo dashboard">
+      <h2 id="titulo-inicio">Início</h2>
+      <h4>Visão geral da frota — <span id="data-hoje"></span></h4>
+
+      <div id="mensagem-dashboard" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+      <!-- Indicadores principais (GET /dashboard) -->
+      <section class="indicadores" aria-label="Indicadores principais">
+        <a class="card" href="reservas.html">
+          <h3>Reservas pendentes</h3>
+          <span id="total-pendentes" class="status-alerta">--</span>
+        </a>
+
+        <a class="card" href="veiculos.html">
+          <h3>Veículos disponíveis</h3>
+          <span id="total-disponiveis" class="status-ok">--</span>
+          <p id="total-veiculos"></p>
+        </a>
+
+        <a class="card" href="reservas.html">
+          <h3>Reservas ativas</h3>
+          <span id="total-ativas">--</span>
+          <p>aprovadas e não encerradas</p>
+        </a>
+
+        <a class="card" href="motoristas.html">
+          <h3>Motoristas ativos</h3>
+          <span id="total-motoristas">--</span>
+        </a>
+      </section>
+
+      <!-- Pontos de atenção (GET /notificacoes) -->
+      <section class="historico" aria-labelledby="titulo-atencao">
+        <div class="cabecalho-secao">
+          <h2 id="titulo-atencao">Precisa de atenção</h2>
+          <a class="ver-mais" href="notificacoes.html">Ver todas as notificações</a>
+        </div>
+
+        <div id="lista-atencao" class="lista-alertas lista-notificacoes"></div>
+      </section>
+
+      <!-- Reservas aguardando decisão (PATCH /reservas/:id/status) -->
+      <section class="historico" aria-labelledby="titulo-pendentes">
+        <div class="cabecalho-secao">
+          <h2 id="titulo-pendentes">Reservas aguardando aprovação</h2>
+          <a class="ver-mais" href="reservas.html">Ver todas as reservas</a>
+        </div>
+
+        <div id="mensagem-pendentes" class="mensagem" role="status" aria-live="polite" hidden></div>
+        <p id="sem-pendentes" class="vazio" hidden>Nenhuma reserva pendente.</p>
+
+        <div class="tabela-rolagem">
+          <table id="tabela-pendentes">
+            <thead>
+              <tr>
+                <th scope="col">Solicitante</th>
+                <th scope="col">Veículo</th>
+                <th scope="col">Período</th>
+                <th scope="col">Finalidade</th>
+                <th scope="col">Prioridade</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Situação da frota (GET /veiculos) -->
+      <section class="historico" aria-labelledby="titulo-frota">
+        <div class="cabecalho-secao">
+          <h2 id="titulo-frota">Situação da frota</h2>
+          <a class="ver-mais" href="veiculos.html">Ver veículos</a>
+        </div>
+
+        <div class="ocupacao">
+          <label for="barra-frota">Frota disponível:</label>
+          <progress id="barra-frota" value="0" max="1"></progress>
+          <span id="texto-frota"></span>
+        </div>
+
+        <div class="tabela-rolagem">
+          <table id="tabela-frota">
+            <thead>
+              <tr>
+                <th scope="col">Veículo</th>
+                <th scope="col">Placa</th>
+                <th scope="col">Combustível</th>
+                <th scope="col">Km</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Resumo (GET /dashboard) -->
+      <section class="historico" aria-labelledby="titulo-resumo">
+        <div class="cabecalho-secao">
+          <h2 id="titulo-resumo">Resumo</h2>
+          <a class="ver-mais" href="manutencoes.html">Ver manutenções</a>
+        </div>
+
+        <div class="indicadores">
+          <div class="card">
+            <h3>Custo de manutenção (mês)</h3>
+            <span id="custo-mes" class="valor-texto">--</span>
+          </div>
+
+          <div class="card">
+            <h3>Manutenções no mês</h3>
+            <span id="manutencoes-mes">--</span>
+          </div>
+
+          <div class="card">
+            <h3>Quilometragem média</h3>
+            <span id="km-media" class="valor-texto">--</span>
+          </div>
+
+          <div class="card">
+            <h3>Total de reservas</h3>
+            <span id="total-reservas">--</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>

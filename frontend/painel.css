@@ -1,0 +1,1007 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+
+/* Resetando a página */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Figtree", "Segoe UI", Arial, sans-serif;
+    background-color: #1B1B1B;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+header nav {
+    display: flex;
+    gap: 24px;
+}
+
+header a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 7px 14px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+}
+
+header a:hover {
+    background-color: #A5B4CB;
+    border-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+/* Área principal */
+.container {
+    display: flex;
+    flex: 1;
+}
+
+/* Menu lateral */
+.menu {
+    background-color: #1f1f1f;
+    width: 220px;
+    border-right: 1px solid #3d3d3d;
+}
+
+.menu ul {
+    list-style: none;
+}
+
+.menu li {
+    border-bottom: 1px solid #3d3d3d;
+    font-weight: bold;
+}
+
+.menu a {
+    display: block;
+    padding: 16px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.menu li:hover,
+.menu li.atual {
+    background-color: #A5B4CB;
+}
+
+.menu li:hover a,
+.menu li.atual a {
+    color: #1B1B1B;
+}
+
+main {
+    flex: 1;
+    padding: 32px;
+}
+
+/* Página de reservas */
+.filtros {
+    margin: 16px 0;
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-weight: bold;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #A5B4CB;
+    border-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+.filtros button.ativo {
+    background: #A5B4CB;
+    border-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: #A5B4CB;
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+td button {
+    margin-right: 6px;
+}
+
+/* esconde a linha que não combina com o filtro */
+.escondido {
+    display: none;
+}
+
+#pendencia{
+background: #e8b83d;
+color: #1B1B1B;
+}
+
+#aprovacao{ 
+    background: #5cb85c;
+color: #1B1B1B;
+}
+
+#recusados{ 
+    background: #f26b6b;
+color: #1B1B1B;
+}
+
+.botoes-acao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.botoes-acao button {
+    width: 95px;
+}
+
+/* ===== Manutenções ===== */
+
+#titulo-manutencao {
+    margin-bottom: 24px;
+}
+
+.conteudo {
+    flex: 1;
+    padding: 32px;
+}
+
+/* Cards de indicadores */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background-color: #2b2b2b;
+    border: 1px solid #3d3d3d;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #A5B4CB;
+    margin-bottom: 12px;
+}
+
+.card span {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#manu_vencida {
+    color: #f26b6b;
+}
+
+#manu_realizada {
+    color: #5cb85c;
+}
+
+#manu {
+    color: #e8b83d;
+}
+
+/* Seções */
+.alertas,
+.veiculos-manutencao,
+.historico {
+    background-color: #262626;
+    border: 1px solid #3d3d3d;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+section h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* Alertas */
+.lista-alertas {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.alerta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2b2b2b;
+    padding: 20px;
+    border: 1px solid #3d3d3d;
+    border-left: 5px solid;
+    border-radius: 12px;
+}
+
+.vencida {
+    border-left-color: #f26b6b;
+}
+
+.proxima {
+    border-left-color: #e8b83d;
+}
+
+.alerta p {
+    color: #A5B4CB;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.vencida .situacao span {
+    color: #f26b6b;
+    font-weight: bold;
+}
+
+.proxima .situacao span {
+    color: #e8b83d;
+    font-weight: bold;
+}
+
+.alerta button:hover {
+    background-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+.lista-veiculos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.veiculo {
+    background-color: #2b2b2b;
+    border: 1px solid #3d3d3d;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.veiculo h3 {
+    margin-bottom: 10px;
+}
+
+.veiculo p {
+    margin-top: 5px;
+}
+
+#registrar-manu,
+#nova-solicitacao {
+    margin-bottom: 24px;
+}
+
+#formulario-manutencao,
+#formulario-agendamento {
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+    margin: 0;
+
+    background-color: #2b2b2b;
+    border: 1px solid #3d3d3d;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#formulario-manutencao label,
+#formulario-agendamento label {
+    font-weight: bold;
+    text-align: left;
+}
+
+#formulario-manutencao input,
+#formulario-manutencao select,
+#formulario-agendamento input,
+#formulario-agendamento select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    background-color: #1f1f1f;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#formulario-manutencao button,
+#formulario-agendamento button {
+    padding: 12px 24px;
+    margin-top: 4px;
+}
+
+#formulario-manutencao button:hover,
+#formulario-agendamento button:hover {
+    background-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+#veiculos-filtros {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 12px 8px;
+}
+
+/* Espaço entre o formulário de agendamento e a tabela */
+#formulario-agendamento {
+    margin-bottom: 32px;
+}
+
+/* Alinhamento dos avisos nas notificações */
+.lista-notificacoes .alerta {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) 150px;
+    align-items: center;
+    gap: 24px;
+}
+
+.lista-notificacoes .info-veiculo {
+    min-width: 0;
+}
+
+.lista-notificacoes .situacao {
+    min-width: 0;
+}
+
+.lista-notificacoes .alerta form {
+    margin: 0;
+}
+
+.lista-notificacoes .alerta button {
+    width: 100%;
+    white-space: nowrap;
+}
+
+
+/* Filtros da página de relatórios */
+.filtros-detalhados {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filtros-detalhados label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 140px;
+    min-width: 120px;
+    font-weight: bold;
+}
+
+.filtros-detalhados input,
+.filtros-detalhados select {
+    width: 100%;
+    height: 36px;
+    padding: 6px;
+    border: 1px solid #3d3d3d;
+    background-color: #1f1f1f;
+    color: #fff;
+    font-size: 14px;
+}
+
+.filtros-detalhados button {
+    height: 36px;
+    min-width: 90px;
+    padding: 8px 14px;
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .filtros-detalhados label {
+        flex-basis: 100%;
+    }
+}
+
+
+  /* personalizando os cards de manutenção */
+.card-manutencao {
+    background-color: #2b2b2b;
+    border: 1px solid #3d3d3d;
+    border-left: 5px solid #A5B4CB;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-manutencao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+}
+
+.card-manutencao h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.card-manutencao p {
+    font-size: 14px;
+    margin: 9px 0;
+    color: #A5B4CB;
+}
+
+.card-manutencao strong {
+    color: #fff;
+}
+
+.lista-veiculos {
+    gap: 20px;
+}
+/* estilizando a barra de busca - manutenções */
+.busca-manutencoes {
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+#buscar-manutencao {
+    width: 100%;
+    padding: 13px 16px 13px 42px;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    background-color: #1f1f1f;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#buscar-manutencao:focus {
+    border-color: #A5B4CB;
+    background-color: #1f1f1f;
+    box-shadow: 0 0 0 3px rgba(165, 180, 203, 0.2);
+}
+
+.busca-manutencoes::before {
+    content: "⌕";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 23px;
+    color: #A5B4CB;
+    pointer-events: none;
+}
+
+#buscar-manutencao::placeholder {
+    color: #8a96aa;
+}
+
+.busca {
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+#buscar-motorista {
+    width: 100%;
+    padding: 13px 16px 13px 42px;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    background-color: #1f1f1f;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#buscar-motorista:focus {
+    border-color: #A5B4CB;
+    background-color: #1f1f1f;
+    box-shadow: 0 0 0 3px rgba(165, 180, 203, 0.2);
+}
+
+.busca::before {
+    content: "⌕";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 23px;
+    color: #A5B4CB;
+    pointer-events: none;
+}
+
+#buscar-motorista::placeholder {
+    color: #8a96aa;
+}
+
+/* ===== Perfil do motorista ===== */
+
+.perfil-dados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.perfil-dados p {
+    margin-top: 8px;
+}
+
+.perfil-dados p:first-child {
+    margin-top: 0;
+}
+
+.foto-perfil {
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid #3d3d3d;
+}
+
+.foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.informacoes-cnh p {
+    margin-top: 8px;
+}
+
+.informacoes-cnh p:first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .perfil-dados {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+}
+
+/* ===== Check-list do motorista ===== */
+
+#form-retirada,
+#form-devolucao {
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+    margin: 0 0 32px;
+
+    background-color: #2b2b2b;
+    border: 1px solid #3d3d3d;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#form-retirada label,
+#form-devolucao label {
+    font-weight: bold;
+    text-align: left;
+}
+
+#form-retirada input,
+#form-retirada select,
+#form-retirada textarea,
+#form-devolucao input,
+#form-devolucao select,
+#form-devolucao textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    background-color: #1f1f1f;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#form-retirada textarea,
+#form-devolucao textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#form-retirada button,
+#form-devolucao button {
+    padding: 12px 24px;
+    margin-top: 4px;
+}
+
+#form-retirada button:hover,
+#form-devolucao button:hover {
+    background-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+#form-retirada[hidden],
+#form-devolucao[hidden] {
+    display: none;
+}
+
+
+/* ======================================
+   RESPONSIVIDADE
+   (tablet e celular)
+====================================== */
+
+/* evita que o conteúdo "empurre" o layout para fora da tela */
+main {
+    min-width: 0;
+}
+
+.filtros {
+    flex-wrap: wrap;
+}
+
+/* ---------- Tablet (até 900px) ---------- */
+@media (max-width: 900px) {
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px 20px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    /* menu lateral vira barra horizontal no topo */
+    .container {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid #3d3d3d;
+    }
+
+    .menu ul {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .menu li {
+        flex: 0 0 auto;
+        border-bottom: 0;
+        border-right: 1px solid #3d3d3d;
+        white-space: nowrap;
+    }
+
+    .menu a {
+        padding: 14px 18px;
+    }
+
+    main,
+    .conteudo {
+        padding: 20px 16px;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* tabelas rolam para o lado em vez de estourar a tela */
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        white-space: nowrap;
+    }
+}
+
+/* ---------- Celular grande (até 700px) ---------- */
+@media (max-width: 700px) {
+    .lista-veiculos {
+        grid-template-columns: 1fr;
+    }
+
+    .alerta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .alerta button {
+        width: 100%;
+    }
+
+    .lista-notificacoes .alerta {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .alertas,
+    .veiculos-manutencao,
+    .historico {
+        padding: 16px;
+    }
+}
+
+/* ---------- Celular (até 560px) ---------- */
+@media (max-width: 560px) {
+    header {
+        padding: 12px 16px;
+    }
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .card span {
+        font-size: 24px;
+    }
+
+    .filtros button {
+        flex: 1 1 auto;
+    }
+
+    #formulario-manutencao,
+    #formulario-agendamento,
+    #form-retirada,
+    #form-devolucao {
+        padding: 16px;
+    }
+
+    .busca,
+    .busca-manutencoes {
+        max-width: 100%;
+    }
+}
+
+/* ======================================
+   INTEGRAÇÃO COM A API (Etapa 3)
+   feedback, formulário de CRUD e ações
+====================================== */
+
+/* Mensagens de carregando / sucesso / erro */
+.mensagem {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: left;
+}
+
+.mensagem[hidden] {
+    display: none;
+}
+
+.mensagem ul {
+    margin: 6px 0 0 20px;
+}
+
+.mensagem-carregando {
+    border-color: #A5B4CB;
+    color: #A5B4CB;
+}
+
+.mensagem-sucesso {
+    border-color: #5cb85c;
+    color: #5cb85c;
+}
+
+.mensagem-erro {
+    border-color: #f26b6b;
+    color: #f26b6b;
+}
+
+/* Formulário de cadastro/edição */
+.formulario-crud {
+    max-width: 760px;
+    margin: 12px 0 32px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    background-color: #2b2b2b;
+    border: 1px solid #3d3d3d;
+    border-radius: 12px;
+}
+
+.formulario-crud label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.formulario-crud input,
+.formulario-crud select {
+    padding: 10px;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    background-color: #1f1f1f;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.formulario-crud .mensagem,
+.formulario-crud .acoes-form {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.acoes-form {
+    display: flex;
+    gap: 8px;
+}
+
+.acoes-form button {
+    padding: 12px 24px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Botão de excluir */
+.btn-excluir {
+    border-color: #f26b6b;
+    color: #f26b6b;
+}
+
+.btn-excluir:hover {
+    background-color: #f26b6b;
+    border-color: #f26b6b;
+    color: #1B1B1B;
+}
+
+/* Cores de status (mesma paleta do dashboard.css) */
+.status-ok     { color: #5cb85c; font-weight: bold; }
+.status-alerta { color: #e8b83d; font-weight: bold; }
+.status-erro   { color: #f26b6b; font-weight: bold; }
+
+/* Nome do usuário logado no cabeçalho */
+.usuario-logado {
+    align-self: center;
+    color: #A5B4CB;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .formulario-crud {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+}
+
+/* Link com aparência de botão */
+.botao-link {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.botao-link:hover {
+    background-color: #A5B4CB;
+    border-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+/* Título de seção com botão ao lado */
+.cabecalho-acoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cabecalho-acoes h2 {
+    margin: 0;
+}
+
+/* Painel recolhível de cadastro (motoristas) */
+.painel-cadastro {
+    margin: 16px 0 24px;
+}
+
+.painel-cadastro summary {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.painel-cadastro summary::-webkit-details-marker {
+    display: none;
+}
+
+.painel-cadastro summary:hover,
+.painel-cadastro[open] summary {
+    background-color: #A5B4CB;
+    border-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+/* Motivo da recusa embaixo do status */
+.motivo {
+    display: block;
+    margin-top: 4px;
+    color: #ccc;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+/* Texto de lista vazia */
+.vazio {
+    padding: 12px 0;
+    color: #ccc;
+}
+
+/* Mensagens dentro dos formulários antigos */
+#formulario-agendamento .mensagem {
+    margin: 0 0 12px;
+}

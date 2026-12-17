@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veículos - RTS</title>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body data-acesso="gestor">
+
+  <header>
+    <h1>RTS - Route Tech System</h1>
+    <nav aria-label="Navegação principal">
+      <span id="usuario-logado" class="usuario-logado"></span>
+      <a href="index.html" data-sair>Sair</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <nav class="menu" aria-label="Menu do gestor">
+      <ul>
+        <li><a href="painel.html">Dashboard</a></li>
+        <li><a href="reservas.html">Reservas</a></li>
+        <li class="atual"><a href="veiculos.html" aria-current="page">Veículos</a></li>
+        <li><a href="motoristas.html">Motoristas</a></li>
+        <li><a href="manutencoes.html">Manutenções</a></li>
+        <li><a href="relatorios.html">Relatórios</a></li>
+        <li><a href="notificacoes.html">Notificações</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h2>Veículos</h2>
+
+      <!-- ============ CADASTRO / EDIÇÃO (POST e PUT) ============ -->
+      <section aria-labelledby="titulo-formulario">
+        <h3 id="titulo-formulario">Cadastrar veículo</h3>
+
+        <!-- novalidate: quem valida é o Zod no back-end -->
+        <form id="formulario-veiculo" class="formulario-crud" novalidate>
+
+          <label for="veiculo-marca">
+            Marca
+            <input type="text" id="veiculo-marca" name="marca" placeholder="Ex: Fiat">
+          </label>
+
+          <label for="veiculo-modelo">
+            Modelo *
+            <input type="text" id="veiculo-modelo" name="modelo" placeholder="Ex: Argo">
+          </label>
+
+          <label for="veiculo-placa">
+            Placa *
+            <input type="text" id="veiculo-placa" name="placa" placeholder="Ex: ABC1D23" maxlength="8">
+          </label>
+
+          <label for="veiculo-ano">
+            Ano *
+            <input type="number" id="veiculo-ano" name="ano" placeholder="Ex: 2022">
+          </label>
+
+          <label for="veiculo-combustivel">
+            Combustível
+            <select id="veiculo-combustivel" name="combustivel">
+              <option value="">Não informado</option>
+              <option value="Gasolina">Gasolina</option>
+              <option value="Etanol">Etanol</option>
+              <option value="Flex">Flex</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Elétrico">Elétrico</option>
+              <option value="Híbrido">Híbrido</option>
+            </select>
+          </label>
+
+          <label for="veiculo-km">
+            Quilometragem (km)
+            <input type="number" id="veiculo-km" name="quilometragem" placeholder="Ex: 35000">
+          </label>
+
+          <label for="veiculo-status">
+            Status
+            <select id="veiculo-status" name="status">
+              <option value="disponivel">Disponível</option>
+              <option value="reservado">Reservado</option>
+              <option value="em_manutencao">Em manutenção</option>
+              <option value="indisponivel">Indisponível</option>
+            </select>
+          </label>
+
+          <div id="mensagem-formulario" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+          <div class="acoes-form">
+            <button type="submit" id="botao-salvar">Cadastrar veículo</button>
+            <button type="button" id="botao-cancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ LISTAGEM COM FILTRO (GET) ============ -->
+      <section aria-labelledby="titulo-lista">
+        <h3 id="titulo-lista">Lista de Veículos</h3>
+
+        <div class="filtros" id="filtros-veiculos">
+          <button type="button" data-status="" class="ativo">Todos</button>
+          <button type="button" data-status="disponivel">Disponível</button>
+          <button type="button" data-status="reservado">Reservado</button>
+          <button type="button" data-status="em_manutencao">Em manutenção</button>
+          <button type="button" data-status="indisponivel">Indisponível</button>
+        </div>
+
+        <div id="mensagem-lista" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+        <table id="tabela-veiculos">
+          <thead>
+            <tr>
+              <th scope="col">Veículo</th>
+              <th scope="col">Placa</th>
+              <th scope="col">Ano</th>
+              <th scope="col">Combustível</th>
+              <th scope="col">Km</th>
+              <th scope="col">Status</th>
+              <th scope="col">Ações</th>
+            </tr>
+          </thead>
+
+          <!-- Linhas criadas pelo veiculos.js com os dados do banco -->
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="veiculos.js"></script>
+</body>
+</html>

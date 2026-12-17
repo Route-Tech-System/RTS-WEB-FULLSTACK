@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Figtree", "Segoe UI", Arial, sans-serif;
+    font-size: 18px;
+    color: #fff;
+    background-color: #1B1B1B;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #303030;
+    padding: 20px;
+    border-bottom: 1px solid #A5B4CB;
+}
+
+header a {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.logo{
+    padding: 16px;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.logo::before{
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: #A5B4CB;
+    margin-right: 8px;
+}
+
+.cadastro {
+    width: 100%;
+    max-width: 754px;
+    background: #2b2b2b;
+    border: 1px solid #3d3d3d;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 16px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: bold;
+}
+
+input,
+select {
+    background: #1f1f1f;
+    color: #fff;
+    border: 1px solid #3d3d3d;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    grid-column: 1 / -1;
+    border: 1px solid #A5B4CB;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: bold;
+    padding: 14px 40px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+
+/* Botões de tipo de cadastro (mesmo estilo dos botões da página inicial) */
+.tipos-cadastro {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.botao {
+    grid-column: auto;
+    flex: 1;
+    border: 1px solid #A5B4CB;
+    padding: 12px 40px;
+    background-color: transparent;
+    color: #fff;
+    font-family: Arial;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.botao:hover,
+.botao.ativo {
+    background-color: #A5B4CB;
+    color: #1B1B1B;
+}
+
+/* Grupo de campos de cada tipo de cadastro */
+.campos {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    min-width: 0;
+    border: 0;
+}
+
+.campos[hidden] {
+    display: none;
+}
+
+/* ======================================
+   RESPONSIVIDADE
+====================================== */
+
+@media (max-width: 700px) {
+    header {
+        padding: 12px 16px;
+    }
+
+    .logo {
+        padding: 8px;
+        font-size: 28px;
+    }
+
+    .logo::before {
+        width: 22px;
+        height: 22px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .cadastro {
+        padding: 20px 16px;
+    }
+
+    /* campos em uma coluna só */
+    form,
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .tipos-cadastro {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .botao {
+        padding: 12px 16px;
+    }
+}
+
+/* ======================================
+   LOGIN (Etapa 3)
+====================================== */
+
+.login {
+    max-width: 480px;
+}
+
+.login h2 {
+    margin-bottom: 20px;
+}
+
+.login form {
+    grid-template-columns: 1fr;
+}
+
+.mensagem {
+    padding: 10px 14px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.mensagem[hidden] {
+    display: none;
+}
+
+.mensagem ul {
+    margin: 6px 0 0 20px;
+}
+
+.mensagem-carregando { border-color: #A5B4CB; color: #A5B4CB; }
+.mensagem-sucesso    { border-color: #5cb85c; color: #5cb85c; }
+.mensagem-erro       { border-color: #f26b6b; color: #f26b6b; }
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}

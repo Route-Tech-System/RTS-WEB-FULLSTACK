@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTS - Route Tech System</title>
+    <link rel="stylesheet" href="painel.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body data-acesso="motorista">
+
+    <header>
+        <h1>RTS - Route Tech System</h1>
+
+        <nav aria-label="Navegação da conta">
+            <span id="usuario-logado" class="usuario-logado"></span>
+            <a href="index.html" data-sair>Sair</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <nav class="menu" aria-label="Navegação principal">
+            <ul>
+                <li class="atual">
+                    <a href="painelMotorista.html" aria-current="page">Dashboard</a>
+                </li>
+                <li><a href="perfilMotorista.html">Perfil</a></li>
+                <li><a href="agendamentoMotorista.html">Agendamento</a></li>
+                <li><a href="frotasMotorista.html">Frotas</a></li>
+                <li><a href="checklistMotorista.html">Check-List</a></li>
+                <li><a href="notificacoesMotorista.html">Notificações</a></li>
+            </ul>
+        </nav>
+
+        <main class="conteudo dashboard">
+            <h2 id="titulo-inicio">Início</h2>
+            <h4>Olá, <span id="nome-motorista">motorista</span> — <span id="data-hoje"></span></h4>
+
+            <div id="mensagem-painel" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+            <!-- Indicadores (calculados com GET /reservas e GET /veiculos) -->
+            <section class="indicadores" aria-label="Resumo do motorista">
+                <a class="card" href="agendamentoMotorista.html">
+                    <h3>Próxima reserva</h3>
+                    <span id="proxima-data">--</span>
+                    <p id="proxima-info">Nenhuma reserva aprovada</p>
+                </a>
+                <a class="card" href="agendamentoMotorista.html">
+                    <h3>Aguardando aprovação</h3>
+                    <span id="total-pendentes" class="status-alerta">--</span>
+                </a>
+                <a class="card" href="agendamentoMotorista.html">
+                    <h3>Reservas aprovadas</h3>
+                    <span id="total-aprovadas" class="status-ok">--</span>
+                </a>
+                <a class="card" href="frotasMotorista.html">
+                    <h3>Veículos disponíveis</h3>
+                    <span id="total-disponiveis">--</span>
+                </a>
+            </section>
+
+            <!-- Atalhos -->
+            <section class="historico" aria-labelledby="titulo-atalhos">
+                <h2 id="titulo-atalhos">Acesso rápido</h2>
+
+                <div class="atalhos">
+                    <a class="atalho" href="agendamentoMotorista.html">
+                        <strong>Nova solicitação</strong>
+                        <small>Reservar um veículo.</small>
+                    </a>
+                    <a class="atalho" href="frotasMotorista.html">
+                        <strong>Consultar frotas</strong>
+                        <small>Ver veículos disponíveis.</small>
+                    </a>
+                    <a class="atalho" href="checklistMotorista.html">
+                        <strong>Check-List</strong>
+                        <small>Retirada ou devolução.</small>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Frota agora (GET /veiculos) -->
+            <section class="historico" aria-labelledby="titulo-frota">
+                <div class="cabecalho-secao">
+                    <h2 id="titulo-frota">Frota agora</h2>
+                    <a class="ver-mais" href="frotasMotorista.html">Consultar por período</a>
+                </div>
+
+                <div class="tabela-rolagem">
+                    <table id="tabela-frota">
+                        <thead>
+                            <tr>
+                                <th scope="col">Veículo</th>
+                                <th scope="col">Placa</th>
+                                <th scope="col">Combustível</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Minhas últimas reservas (GET /reservas) -->
+            <section class="historico" aria-labelledby="titulo-viagens">
+                <div class="cabecalho-secao">
+                    <h2 id="titulo-viagens">Minhas últimas reservas</h2>
+                    <a class="ver-mais" href="agendamentoMotorista.html">Ver todas</a>
+                </div>
+
+                <p id="sem-reservas" class="vazio" hidden>Você ainda não tem reservas.</p>
+
+                <div class="tabela-rolagem">
+                    <table id="tabela-ultimas">
+                        <thead>
+                            <tr>
+                                <th scope="col">Saída</th>
+                                <th scope="col">Veículo</th>
+                                <th scope="col">Destino</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="api.js"></script>
+    <script src="painelMotorista.js"></script>
+</body>
+</html>

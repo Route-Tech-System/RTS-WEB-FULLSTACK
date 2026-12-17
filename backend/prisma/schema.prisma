@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Veiculo {
+  id            Int           @id @default(autoincrement())
+  marca         String?
+  modelo        String
+  placa         String        @unique
+  ano           Int
+  combustivel   String?
+  quilometragem Int           @default(0)
+  status        StatusVeiculo @default(disponivel)
+  manutencoes   Manutencao[]
+  reservas      Reserva[]
+}
+
+model Motorista {
+  id           Int       @id @default(autoincrement())
+  nome         String
+  matricula    String?   @unique
+  cnh          String    @unique
+  categoriaCnh String
+  validadeCnh  DateTime
+  email        String    @unique
+  telefone     String?
+  senha        String
+  ativo        Boolean   @default(true)
+  reservas     Reserva[]
+}
+
+model Gestor {
+  id    Int     @id @default(autoincrement())
+  nome  String
+  email String  @unique
+  senha String
+  ativo Boolean @default(true)
+}
+
+model Reserva {
+  id           Int           @id @default(autoincrement())
+  motoristaId  Int
+  veiculoId    Int
+  inicio       DateTime
+  fim          DateTime
+  destino      String?
+  finalidade   String?
+  prioridade   String?
+  status       StatusReserva @default(pendente)
+  motivoRecusa String?
+  motorista    Motorista     @relation(fields: [motoristaId], references: [id])
+  veiculo      Veiculo       @relation(fields: [veiculoId], references: [id])
+
+  @@index([motoristaId])
+  @@index([veiculoId])
+}
+
+model Manutencao {
+  id               Int      @id @default(autoincrement())
+  veiculoId        Int
+  tipo             String
+  data             DateTime
+  quilometragem    Int
+  custo            Decimal  @db.Decimal(10, 2)
+  proximaRevisaoKm Int?
+  veiculo          Veiculo  @relation(fields: [veiculoId], references: [id])
+
+  @@index([veiculoId])
+}
+
+enum StatusVeiculo {
+  disponivel
+  reservado
+  em_manutencao
+  indisponivel
+}
+
+enum StatusReserva {
+  pendente
+  aprovado
+  recusado
+}

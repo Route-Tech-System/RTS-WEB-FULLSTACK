@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - RTS</title>
+    <link href="cadastro.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="logo">
+            <a href="index.html">RTS - Route Tech System</a>
+        </h1>
+    </header>
+
+    <main>
+        <section class="cadastro login" aria-labelledby="titulo-login">
+
+            <h2 id="titulo-login">Entrar no sistema</h2>
+
+            <div class="tipos-cadastro" role="group" aria-label="Tipo de acesso">
+                <button type="button" class="botao ativo" data-tipo="gestor">Sou gestor</button>
+                <button type="button" class="botao" data-tipo="motorista">Sou motorista</button>
+            </div>
+
+            <form id="formulario-login" novalidate>
+
+                <label for="login-email">
+                    E-mail
+                    <input id="login-email" name="email" type="email" autocomplete="username">
+                </label>
+
+                <label for="login-senha">
+                    Senha
+                    <input id="login-senha" name="senha" type="password" autocomplete="current-password">
+                </label>
+
+                <div id="mensagem-login" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+                <button type="submit" id="botao-entrar">Entrar</button>
+
+            </form>
+
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
