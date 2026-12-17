@@ -4,7 +4,7 @@ Sistema web para **gestão de frota de veículos**: cadastro de veículos e moto
 
 Projeto Full Stack desenvolvido como TCC, com **Front-End em HTML, CSS e JavaScript**, **Back-End em Node.js/Express no padrão MVC** e **persistência em PostgreSQL com Prisma ORM**. Front-End e Back-End ficam juntos neste repositório, cada um em sua pasta.
 
-**Repositório:** https://github.com/lipegoms/RTS-Fullstack
+**Repositório:** https://github.com/Route-Tech-System/RTS-WEB-FULLSTACK.git
 
 **Equipe:** Erick Azevedo, Matheus Almeida, Filipe Gomes, Julia Amarijo e João Victor.
 
@@ -349,5 +349,6 @@ O mesmo padrão aparece em Reservas (com `PATCH` para aprovar/recusar), Motorist
 - Depois de cada `git pull`, use `migrate deploy` e `generate`, **nunca** `migrate dev`.
 - Os dados de teste são **compartilhados**: o que um integrante cadastra aparece para todos.
 - A API roda localmente (`localhost:3000`). Para acessá-la de outros computadores, ainda é preciso hospedá-la.
-#   R T S - W E B - F U L L S T A C K  
+#   R T S - W E B - F U L L S T A C K 
+ 
  
